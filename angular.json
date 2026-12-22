@@ -65,14 +65,18 @@
         },
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
+          "options": {
+            "browserTarget": "portofolio-denis:build"
+          },
           "configurations": {
+            "production": {
+              "browserTarget": "portofolio-denis:build:production"
+            },
             "development": {
               "browserTarget": "portofolio-denis:build:development"
-            },
-            "production": {
-              "browserTarget": "portofolio-denis:build:development"
             }
-          }
+          },
+          "defaultConfiguration": "development"
         },
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
