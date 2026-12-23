@@ -5,7 +5,7 @@
       <div class="row">
         <div class="col-md-6">
           <div class="card-body">
-            <form name="form">
+            <form name="form" #contactForm="ngForm" (ngSubmit)="onSubmit(contactForm)">
               <div class="p pb-3">
                 <strong>Feel free to contact me </strong>
               </div>
@@ -15,7 +15,8 @@
                     <span class="input-group-addon">
                       <i class="fa fa-user-circle"></i>
                     </span>
-                    <input class="form-control" type="text" name="name" placeholder="Name" required />
+                    <input class="form-control" type="text" name="name" placeholder="Name"
+                      [(ngModel)]="name" required />
                   </div>
                 </div>
               </div>
@@ -25,7 +26,8 @@
                     <span class="input-group-addon">
                       <i class="fa fa-file-text"></i>
                     </span>
-                    <input class="form-control" type="text" name="subject" placeholder="Subject" required />
+                    <input class="form-control" type="text" name="subject" placeholder="Subject"
+                      [(ngModel)]="subject" required />
                   </div>
                 </div>
               </div>
@@ -35,7 +37,8 @@
                     <span class="input-group-addon">
                       <i class="fa fa-envelope"></i>
                     </span>
-                    <input class="form-control" type="text" name="email" placeholder="E-mail"
+                    <input class="form-control" type="email" name="email" placeholder="E-mail"
+                      [(ngModel)]="email"
                       pattern="^([a-zA-Z0-9_\-\.]+)@([a-zA-Z0-9_\-\.]+)\.([a-zA-Z]{2,5})$" required />
                   </div>
                 </div>
@@ -43,15 +46,27 @@
               <div class="row mb-3">
                 <div class="col">
                   <div class="form-group">
-                    <textarea class="form-control" name="message" placeholder="Your Message" required></textarea>
+                    <textarea class="form-control" name="message" placeholder="Your Message"
+                      [(ngModel)]="message" required></textarea>
                   </div>
                 </div>
               </div>
               <div class="row">
                 <div class="col">
-                  <button class="btn btn-info" type="submit">Send</button>
+                  <button class="btn btn-info" type="submit" [disabled]="sending">
+                    {{ sending ? 'Sending...' : 'Send' }}
+                  </button>
                 </div>
               </div>
+              <p class="text-success mt-3" *ngIf="sent">
+                Thanks! Your message was sent.
+              </p>
+              <p class="text-info mt-3" *ngIf="infoMessage">
+                {{ infoMessage }}
+              </p>
+              <p class="text-danger mt-3" *ngIf="errorMessage">
+                {{ errorMessage }}
+              </p>
             </form>
           </div>
         </div>
